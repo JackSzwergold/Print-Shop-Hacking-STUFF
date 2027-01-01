@@ -8,30 +8,12 @@ Thumbs.db
 */*/Thumbs.db
 */*/*/Thumbs.db
 
-# Ignoring MySQL database dumps in the 'development_dbs'.
-development_dbs/*.sql.gz
-development_dbs/*.sql
+# Ignoring the source disks directory.
+source_disks/*.*
+source_disks/*/*.*
+source_disks/*/*/*.*
 
-# Ignore the main WordPress config.
-wp-config.php
-
-# Other stuff to ignore.
-awstats-icon
-awstatsicons
-icon/
-stats/
-*.log
-upgrade
-*/upgrade
-*/*/upgrade
-*/*/*/upgrade
-uploads
-*/uploads
-*/*/uploads
-*/*/*/uploads
-php_errorlog
-*/php_errorlog
-*/*/php_errorlog
-*/*/*/php_errorlog
-wp-content/databases
-
+# Ignoring the destination images directory.
+destination_images/*.*
+destination_images/*/*.*
+destination_images/*/*/*.*

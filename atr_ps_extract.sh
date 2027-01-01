@@ -1,8 +1,9 @@
 #!/bin/bash
 # brew install Pillow
 
-# clip_art_directory='Clip Art Disks A';
-clip_art_directory='Clip Art Disks B';
+clip_art_directory='source_disks';
+png_directory='destination_images';
+
 find -E "./$clip_art_directory/" -type f -iregex '.*\.(ATR|ATX)$' |\
   while read disk_path
   do
@@ -18,7 +19,7 @@ find -E "./$clip_art_directory/" -type f -iregex '.*\.(ATR|ATX)$' |\
       diskname="${source_basename%.*}";
       extension="${source_basename##*.}";
 
-      destination_dirpath="PNG/$diskname/";
+      destination_dirpath="$png_directory/$diskname/";
 
       extract_type='extract-png';
       mkdir -p "$destination_dirpath";

@@ -9,4 +9,7 @@ Thumbs.db
 */*/*/Thumbs.db
 
 # Ignoring the source disks directory.
-source_disks/*.
+source_disks/*.*
+
+# Ignoring the destination images directory.
+destination_images/*.*

@@ -26,33 +26,33 @@ find -E "./$clip_art_directory/" -type f -iregex '.*\.(ATR|ATX)$' |\
       while read filename
       do
 
-        destination_filename="${filename//\//-}.png";
-        destination_fullpath="$destination_dirpath$destination_filename";
+        source_png="${filename//\//-}.png";
+        destination_png_fullpath="$destination_dirpath$source_png";
 
-        if [ ! -f "$destination_fullpath" ]; then
+        if [ ! -f "$destination_png_fullpath" ]; then
 
           python3 atr_ps_extract.py "$clip_art_directory/$diskname.$extension" "$extract_type" "$filename";
 
-          if [ -f "$destination_filename"  ]; then
+          if [ -f "$source_png"  ]; then
 
-            image_details=$(identify "$destination_filename"| cut -f 3 -d' ');
+            image_details=$(identify "$source_png"| cut -f 3 -d' ');
             image_w=$(echo $image_details | cut -d'x' -f 1);
             image_h=$(echo $image_details | cut -d'x' -f 2);
 
             if [[ $image_w =~ ^[0-9]+$ && $image_h =~ ^[0-9]+$ ]]; then
               if (( $image_w == 88 && $image_h == 52 )); then
-                mv -f "$destination_filename" "$destination_fullpath";
+                mv -f "$source_png" "$destination_png_fullpath";
               else
-                rm -f "$destination_filename";
+                rm -f "$source_png";
               fi
             else
-              rm -f "$destination_filename";
+              rm -f "$source_png";
             fi
 
           fi
 
         else
-          rm -f "$destination_filename";
+          rm -f "$source_png";
         fi
 
       done

@@ -1,5 +1,4 @@
 #!/bin/bash
-# brew install Pillow
 
 clip_art_directory='source_disks';
 png_directory='destination_images';

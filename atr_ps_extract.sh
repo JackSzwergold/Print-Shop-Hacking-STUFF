@@ -21,8 +21,9 @@ find -E "./$clip_art_directory/" -type f -iregex '.*\.(ATR|ATX)$' |\
       destination_dirpath="$png_directory/$diskname/";
 
       extract_type='extract-png';
-      mkdir -p "$destination_dirpath";
+
       python3 atr_ps_extract.py "$clip_art_directory/$diskname.$extension" list |\
+
       while read filename
       do
 
@@ -41,6 +42,7 @@ find -E "./$clip_art_directory/" -type f -iregex '.*\.(ATR|ATX)$' |\
 
             if [[ $image_w =~ ^[0-9]+$ && $image_h =~ ^[0-9]+$ ]]; then
               if (( $image_w == 88 && $image_h == 52 )); then
+                mkdir -p "$destination_dirpath";
                 # mv -f "$source_png" "$destination_png_fullpath";
                 magick "$source_png" -sample 100%x200% "$destination_png_fullpath";
                 if [ -f "$destination_png_fullpath" ]; then

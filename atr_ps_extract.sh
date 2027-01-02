@@ -1,7 +1,7 @@
 #!/bin/bash
 
-clip_art_directory='source_disks';
-png_directory='destination_images';
+clip_art_directory='zzzz_workspace/source_disks';
+png_directory='zzzz_workspace/destination_images';
 
 find -E "./$clip_art_directory/" -type f -iregex '.*\.(ATR|ATX)$' |\
   while read disk_path
